@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 60%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        a {
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .delete {
+            background-color: red;
+            color: white;
+        }
+
+        .admin-btn {
+            background-color: green;
+            color: white;
+        }
+
+        .back {
+            margin-top: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Admin Panel</h2>
+
+<table>
+    <tr>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Make Admin</th>
+        <th>Delete</th>
+    </tr>
+
+    {% for user in users %}
+    <tr>
+        <td>{{ user[0] }}</td>
+        <td>{{ user[1] }}</td>
+
+        <td>
+            {% if user[1] != 'admin' %}
+            <a class="admin-btn" href="/make_admin/{{ user[0] }}">Make Admin</a>
+            {% else %}
+            ---
+            {% endif %}
+        </td>
+
+        <td>
+            {% if user[0] != 'admin' %}
+            <a class="delete" href="/delete/{{ user[0] }}">Delete</a>
+            {% else %}
+            ---
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a class="back" href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

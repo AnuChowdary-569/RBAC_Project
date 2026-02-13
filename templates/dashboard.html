@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+<p>Welcome {{ username }} ({{ role }})</p>
+
+<a href="/logout">Logout</a>
+
+{% if role == 'admin' %}
+<br>
+<a href="/admin">Go to Admin Panel</a>
+{% endif %}    
+
+</body>
+</html>
